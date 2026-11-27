@@ -13,6 +13,7 @@
     --ink: #222026;
     --line: calc(.55 * var(--u));
     --ground: 13vh;
+    --door: #f48fb1;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; overflow: hidden; background: #5cc3f3; }
@@ -37,64 +38,50 @@
   .gull.b { animation-duration: 9s; animation-delay: -3s; }
   @keyframes gull { 50% { transform: translate(40px, -18px); } }
 
-  /* ---------- door (original design, flat + outlined) ---------- */
+  /* ---------- door (soft realistic) ---------- */
   .door-wrap { position: absolute; left: 50%; bottom: var(--ground); width: calc(30 * var(--u)); height: calc(56 * var(--u)); margin-left: calc(-15 * var(--u)); }
-  .door-shadow { position: absolute; left: -6%; right: -30%; bottom: calc(-1.8 * var(--u)); height: calc(3.6 * var(--u)); border-radius: 50%; background: #d9a95c; transform: skewX(-30deg); }
+  .door-shadow { position: absolute; left: 20%; right: -55%; bottom: calc(-1.2 * var(--u)); height: calc(4 * var(--u)); border-radius: 50%; background: rgba(90, 70, 40, .38); filter: blur(calc(.9 * var(--u))); transform: skewX(-40deg); }
   .rays {
     position: absolute; left: 50%; top: 50%; width: calc(200 * var(--u)); height: calc(200 * var(--u));
     margin: calc(-100 * var(--u)) 0 0 calc(-100 * var(--u)); border-radius: 50%;
-    background: repeating-conic-gradient(rgba(255, 248, 190, .85) 0 6deg, transparent 6deg 17deg);
+    background: repeating-conic-gradient(rgba(255, 248, 210, .7) 0 6deg, transparent 6deg 17deg);
     -webkit-mask: radial-gradient(circle, #000 0, rgba(0,0,0,.55) 25%, transparent 62%); mask: radial-gradient(circle, #000 0, rgba(0,0,0,.55) 25%, transparent 62%);
+    filter: blur(calc(.4 * var(--u)));
     opacity: 0; transition: opacity 1.2s ease .3s; animation: spin 40s linear infinite; pointer-events: none;
   }
   @keyframes spin { to { rotate: 360deg; } }
   .door-frame {
     position: absolute; inset: 0;
-    background: linear-gradient(90deg, #fff6df 0 82%, #e8d2a6 82%);
+    background: var(--door);
     border: var(--line) solid var(--ink);
-    border-radius: calc(1.2 * var(--u)) calc(1.2 * var(--u)) calc(.3 * var(--u)) calc(.3 * var(--u));
+    border-radius: calc(.6 * var(--u)) calc(.6 * var(--u)) calc(.2 * var(--u)) calc(.2 * var(--u));
     transition: box-shadow 1.2s ease;
   }
-  .door-frame::before { content: ""; position: absolute; left: 6%; top: 1.5%; width: 4%; height: 38%; border-radius: 9px; background: #fff; }
   .door-frame.bump { animation: bump .18s ease; }
   @keyframes bump { 30% { transform: translate(calc(-.35 * var(--u)), calc(.15 * var(--u))) rotate(-.5deg); } 70% { transform: translate(calc(.2 * var(--u)), 0); } }
-  .opening { position: absolute; inset: calc(1.8 * var(--u)) calc(1.8 * var(--u)) 0 calc(1.8 * var(--u)); perspective: calc(130 * var(--u)); }
+  .opening { position: absolute; inset: calc(1.8 * var(--u)) calc(1.8 * var(--u)) 0 calc(1.8 * var(--u)); perspective: calc(130 * var(--u)); box-shadow: inset 0 0 calc(.8 * var(--u)) rgba(60, 40, 20, .45); }
   .light {
-    position: absolute; inset: 0; overflow: hidden; border: var(--line) solid var(--ink); border-bottom: 0;
-    background: radial-gradient(ellipse at 50% 55%, #fff 0%, #fffbd6 35%, #ffe680 75%, #ffcf4a 100%);
+    position: absolute; inset: 0; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 55%, #fff 0%, #fffbe6 35%, #ffeaa6 75%, #ffd77a 100%);
   }
-  .light::before { content: ""; position: absolute; inset: -60%; background: repeating-conic-gradient(rgba(255,255,255,.95) 0 6deg, transparent 6deg 18deg); animation: spin 14s linear infinite; }
-  .light::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, #fff 0 22%, transparent 70%); animation: glowPulse 1.4s ease-in-out infinite; }
+  .light::before { content: ""; position: absolute; inset: -60%; background: repeating-conic-gradient(rgba(255,255,255,.8) 0 6deg, transparent 6deg 18deg); filter: blur(4px); animation: spin 14s linear infinite; }
+  .light::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, #fff 0 25%, transparent 72%); animation: glowPulse 1.4s ease-in-out infinite; }
   @keyframes glowPulse { 50% { opacity: .55; } }
+
   .panel {
     position: absolute; inset: 0; transform-origin: left center;
+    background: var(--door);
     border: var(--line) solid var(--ink); border-bottom: 0;
-    background: linear-gradient(90deg, #6fd6bb 0 78%, #3fae93 78%);
     transition: transform 1.5s cubic-bezier(.5, 0, .2, 1);
-  }
-  .panel .hl { position: absolute; left: 9%; top: 4%; width: 6%; height: 30%; background: #b6f0e0; border-radius: 99px; }
-  .panel .hl.b { left: 18%; width: 3%; height: 18%; }
-  .panel .win {
-    position: absolute; left: 50%; top: 11%; width: 46%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
-    border: calc(1.2 * var(--u)) solid #f2c75a; outline: var(--line) solid var(--ink);
-    box-shadow: inset 0 0 0 var(--line) var(--ink);
-    background: linear-gradient(135deg, #bfeeff 0 55%, #7cc9ef 55%); overflow: hidden;
-  }
-  .panel .win::before { content: ""; position: absolute; left: 18%; top: 10%; width: 18%; height: 70%; background: #fff; rotate: 35deg; border-radius: 9px; }
-  .panel .win::after { content: ""; position: absolute; left: 44%; top: 20%; width: 8%; height: 50%; background: #fff; rotate: 35deg; border-radius: 9px; }
-  .panel .plate {
-    position: absolute; left: 22%; right: 22%; top: 50%; height: 34%;
-    border: var(--line) solid var(--ink); border-radius: calc(.6 * var(--u));
-    background: linear-gradient(90deg, #8fe3cc 0 80%, #5cc4a9 80%);
   }
   .panel .knob {
     position: absolute; right: 8%; top: 48%; width: calc(3 * var(--u)); aspect-ratio: 1; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff 0 14%, #ffd75e 16% 55%, #d79a1f 57%);
+    background: #f5d78a;
     border: var(--line) solid var(--ink);
   }
   .door-wrap.open .panel { transform: rotateY(-112deg); }
   .door-wrap.open .rays { opacity: 1; }
-  .door-wrap.open .door-frame { box-shadow: 0 0 calc(9 * var(--u)) calc(3 * var(--u)) rgba(255, 244, 160, .95); }
+  .door-wrap.open .door-frame { box-shadow: 0 0 calc(9 * var(--u)) calc(3 * var(--u)) rgba(255, 244, 180, .95); }
 
   /* ---------- manga UI ---------- */
   .fx { opacity: 0; transform: scale(.5); pointer-events: none; transition: opacity .18s ease, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
@@ -144,7 +131,7 @@
   #sfx1 { left: calc(-11 * var(--u)); top: calc(10 * var(--u)); rotate: -16deg; }
   #sfx2 { right: calc(-12 * var(--u)); top: calc(1 * var(--u)); rotate: 12deg; }
 
-  .hand { position: absolute; left: 34%; top: 30%; width: calc(27.5 * var(--u)); opacity: 0; transform-origin: 70% 90%; pointer-events: none; }
+  .hand { position: absolute; left: 32%; top: 28%; width: calc(30.6 * var(--u)); opacity: 0; transform-origin: 70% 90%; pointer-events: none; }
   .hand img { display: block; width: 100%; height: auto; }
   .hand.knocking { animation: knock 1.9s ease-in-out forwards; }
   @keyframes knock {
@@ -210,9 +197,6 @@
         <div class="opening">
           <div class="light"></div>
           <div class="panel">
-            <i class="hl"></i><i class="hl b"></i>
-            <div class="win"></div>
-            <div class="plate"></div>
             <div class="knob"></div>
           </div>
         </div>
@@ -249,6 +233,8 @@
     <button id="again">↻ もう一度</button>
   </div>
 </div>
+
+<audio id="bgm" loop preload="auto" src="1127 (1).MP3"></audio>
 
 <script>
 (() => {
@@ -435,6 +421,17 @@
   const knockBtn = $('#knockBtn'), choices = $('#choices'), ask = $('#ask'), reply = $('#reply');
   const sfx1 = $('#sfx1'), sfx2 = $('#sfx2'), flash = $('#flash'), room = $('#room');
   let busy = false;
+
+  /* ---------- background music: loop on any user interaction ---------- */
+  const bgm = $('#bgm');
+  function startMusic() {
+    if (!bgm) return;
+    bgm.loop = true;
+    if (bgm.paused) { const p = bgm.play(); if (p && p.catch) p.catch(() => {}); }
+  }
+  ['pointerdown', 'touchstart', 'keydown', 'click'].forEach((ev) =>
+    window.addEventListener(ev, startMusic, { passive: true })
+  );
 
   /* ---------- sound (Web Audio, no files needed) ---------- */
   let ctx;
