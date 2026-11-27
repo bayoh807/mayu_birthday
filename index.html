@@ -13,10 +13,9 @@
     --ink: #222026;
     --line: calc(.55 * var(--u));
     --ground: 13vh;
-    --door: #f48fb1;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; background: #7ab9e6; }
+  html, body { height: 100%; overflow: hidden; background: #5cc3f3; }
   body { font-family: "Kosugi Maru", "Hiragino Maru Gothic ProN", sans-serif; color: var(--ink); -webkit-tap-highlight-color: transparent; }
   button { font: inherit; color: inherit; cursor: pointer; }
   svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -38,50 +37,64 @@
   .gull.b { animation-duration: 9s; animation-delay: -3s; }
   @keyframes gull { 50% { transform: translate(40px, -18px); } }
 
-  /* ---------- door (soft realistic) ---------- */
+  /* ---------- door (original design, flat + outlined) ---------- */
   .door-wrap { position: absolute; left: 50%; bottom: var(--ground); width: calc(30 * var(--u)); height: calc(56 * var(--u)); margin-left: calc(-15 * var(--u)); }
-  .door-shadow { position: absolute; left: 20%; right: -55%; bottom: calc(-1.2 * var(--u)); height: calc(4 * var(--u)); border-radius: 50%; background: rgba(90, 70, 40, .38); filter: blur(calc(.9 * var(--u))); transform: skewX(-40deg); }
+  .door-shadow { position: absolute; left: -6%; right: -30%; bottom: calc(-1.8 * var(--u)); height: calc(3.6 * var(--u)); border-radius: 50%; background: #d9a95c; transform: skewX(-30deg); }
   .rays {
     position: absolute; left: 50%; top: 50%; width: calc(200 * var(--u)); height: calc(200 * var(--u));
     margin: calc(-100 * var(--u)) 0 0 calc(-100 * var(--u)); border-radius: 50%;
-    background: repeating-conic-gradient(rgba(255, 248, 210, .7) 0 6deg, transparent 6deg 17deg);
+    background: repeating-conic-gradient(rgba(255, 248, 190, .85) 0 6deg, transparent 6deg 17deg);
     -webkit-mask: radial-gradient(circle, #000 0, rgba(0,0,0,.55) 25%, transparent 62%); mask: radial-gradient(circle, #000 0, rgba(0,0,0,.55) 25%, transparent 62%);
-    filter: blur(calc(.4 * var(--u)));
     opacity: 0; transition: opacity 1.2s ease .3s; animation: spin 40s linear infinite; pointer-events: none;
   }
   @keyframes spin { to { rotate: 360deg; } }
   .door-frame {
     position: absolute; inset: 0;
-    background: var(--door);
+    background: linear-gradient(90deg, #fff6df 0 82%, #e8d2a6 82%);
     border: var(--line) solid var(--ink);
-    border-radius: calc(.6 * var(--u)) calc(.6 * var(--u)) calc(.2 * var(--u)) calc(.2 * var(--u));
+    border-radius: calc(1.2 * var(--u)) calc(1.2 * var(--u)) calc(.3 * var(--u)) calc(.3 * var(--u));
     transition: box-shadow 1.2s ease;
   }
+  .door-frame::before { content: ""; position: absolute; left: 6%; top: 1.5%; width: 4%; height: 38%; border-radius: 9px; background: #fff; }
   .door-frame.bump { animation: bump .18s ease; }
   @keyframes bump { 30% { transform: translate(calc(-.35 * var(--u)), calc(.15 * var(--u))) rotate(-.5deg); } 70% { transform: translate(calc(.2 * var(--u)), 0); } }
-  .opening { position: absolute; inset: calc(1.8 * var(--u)) calc(1.8 * var(--u)) 0 calc(1.8 * var(--u)); perspective: calc(130 * var(--u)); box-shadow: inset 0 0 calc(.8 * var(--u)) rgba(60, 40, 20, .45); }
+  .opening { position: absolute; inset: calc(1.8 * var(--u)) calc(1.8 * var(--u)) 0 calc(1.8 * var(--u)); perspective: calc(130 * var(--u)); }
   .light {
-    position: absolute; inset: 0; overflow: hidden;
-    background: radial-gradient(ellipse at 50% 55%, #fff 0%, #fffbe6 35%, #ffeaa6 75%, #ffd77a 100%);
+    position: absolute; inset: 0; overflow: hidden; border: var(--line) solid var(--ink); border-bottom: 0;
+    background: radial-gradient(ellipse at 50% 55%, #fff 0%, #fffbd6 35%, #ffe680 75%, #ffcf4a 100%);
   }
-  .light::before { content: ""; position: absolute; inset: -60%; background: repeating-conic-gradient(rgba(255,255,255,.8) 0 6deg, transparent 6deg 18deg); filter: blur(4px); animation: spin 14s linear infinite; }
-  .light::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, #fff 0 25%, transparent 72%); animation: glowPulse 1.4s ease-in-out infinite; }
+  .light::before { content: ""; position: absolute; inset: -60%; background: repeating-conic-gradient(rgba(255,255,255,.95) 0 6deg, transparent 6deg 18deg); animation: spin 14s linear infinite; }
+  .light::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, #fff 0 22%, transparent 70%); animation: glowPulse 1.4s ease-in-out infinite; }
   @keyframes glowPulse { 50% { opacity: .55; } }
-
   .panel {
     position: absolute; inset: 0; transform-origin: left center;
-    background: var(--door);
     border: var(--line) solid var(--ink); border-bottom: 0;
+    background: linear-gradient(90deg, #6fd6bb 0 78%, #3fae93 78%);
     transition: transform 1.5s cubic-bezier(.5, 0, .2, 1);
+  }
+  .panel .hl { position: absolute; left: 9%; top: 4%; width: 6%; height: 30%; background: #b6f0e0; border-radius: 99px; }
+  .panel .hl.b { left: 18%; width: 3%; height: 18%; }
+  .panel .win {
+    position: absolute; left: 50%; top: 11%; width: 46%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+    border: calc(1.2 * var(--u)) solid #f2c75a; outline: var(--line) solid var(--ink);
+    box-shadow: inset 0 0 0 var(--line) var(--ink);
+    background: linear-gradient(135deg, #bfeeff 0 55%, #7cc9ef 55%); overflow: hidden;
+  }
+  .panel .win::before { content: ""; position: absolute; left: 18%; top: 10%; width: 18%; height: 70%; background: #fff; rotate: 35deg; border-radius: 9px; }
+  .panel .win::after { content: ""; position: absolute; left: 44%; top: 20%; width: 8%; height: 50%; background: #fff; rotate: 35deg; border-radius: 9px; }
+  .panel .plate {
+    position: absolute; left: 22%; right: 22%; top: 50%; height: 34%;
+    border: var(--line) solid var(--ink); border-radius: calc(.6 * var(--u));
+    background: linear-gradient(90deg, #8fe3cc 0 80%, #5cc4a9 80%);
   }
   .panel .knob {
     position: absolute; right: 8%; top: 48%; width: calc(3 * var(--u)); aspect-ratio: 1; border-radius: 50%;
-    background: #f5d78a;
+    background: radial-gradient(circle at 35% 30%, #fff 0 14%, #ffd75e 16% 55%, #d79a1f 57%);
     border: var(--line) solid var(--ink);
   }
   .door-wrap.open .panel { transform: rotateY(-112deg); }
   .door-wrap.open .rays { opacity: 1; }
-  .door-wrap.open .door-frame { box-shadow: 0 0 calc(9 * var(--u)) calc(3 * var(--u)) rgba(255, 244, 180, .95); }
+  .door-wrap.open .door-frame { box-shadow: 0 0 calc(9 * var(--u)) calc(3 * var(--u)) rgba(255, 244, 160, .95); }
 
   /* ---------- manga UI ---------- */
   .fx { opacity: 0; transform: scale(.5); pointer-events: none; transition: opacity .18s ease, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
@@ -121,7 +134,7 @@
   }
   .bubble { isolation: isolate; }
   .bubble .tail { position: absolute; left: 46%; bottom: calc(-2.7 * var(--u)); width: calc(3.2 * var(--u)); height: calc(3.2 * var(--u)); }
-  .bubble.shout { border: 0; background: none; padding: calc(4 * var(--u)) calc(6 * var(--u)); font-size: calc(3.8 * var(--u)); }
+  .bubble.shout { border: 0; background: none; padding: calc(6.2 * var(--u)) calc(7 * var(--u)); font-size: calc(3.8 * var(--u)); line-height: 1.35; }
   .bubble.shout::before, .bubble.shout::after { display: none; }
   .bubble.shout svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
 
@@ -131,10 +144,9 @@
   #sfx1 { left: calc(-11 * var(--u)); top: calc(10 * var(--u)); rotate: -16deg; }
   #sfx2 { right: calc(-12 * var(--u)); top: calc(1 * var(--u)); rotate: 12deg; }
 
-  .hand { position: absolute; left: 34%; top: 22%; width: calc(32 * var(--u)); opacity: 0; transform-origin: 70% 85%; pointer-events: none; }
-  .hand svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .hand { position: absolute; left: 34%; top: 30%; width: calc(27.5 * var(--u)); opacity: 0; transform-origin: 70% 90%; pointer-events: none; }
+  .hand img { display: block; width: 100%; height: auto; }
   .hand.knocking { animation: knock 1.9s ease-in-out forwards; }
-  /* side-view fist: knuckles point up-left, each knock tips them toward the door */
   @keyframes knock {
     0%   { opacity: 0; transform: translate(calc(10 * var(--u)), calc(45 * var(--u))); }
     8%   { opacity: 1; }
@@ -153,7 +165,7 @@
   #flash.on { opacity: 1; }
   #flash.out { opacity: 0; transition: opacity 1.4s ease-out; }
 
-  #room { position: absolute; inset: 0; overflow: hidden; visibility: hidden; opacity: 0; background: #a98055; }
+  #room { position: absolute; inset: 0; overflow: hidden; visibility: hidden; opacity: 0; background: #e7cd96; }
   #room.on { visibility: visible; opacity: 1; transition: opacity .9s ease; }
   .room-inner { position: absolute; inset: 0; transform: scale(1.3); }
   #room.on .room-inner { transform: none; transition: transform 2.2s cubic-bezier(.15, .7, .2, 1); }
@@ -170,12 +182,12 @@
 
   .greeting {
     position: absolute; left: 0; right: 0; top: 28vh; text-align: center; line-height: 1.2;
-    font-family: "Mochiy Pop One", sans-serif; font-size: min(calc(6 * var(--u)), 9vw); color: #fff;
-    -webkit-text-stroke: calc(1 * var(--u)) #e0577a; paint-order: stroke fill;
-    text-shadow: 0 calc(.6 * var(--u)) calc(1.6 * var(--u)) rgba(90, 50, 20, .45);
+    font-family: "Mochiy Pop One", sans-serif; font-size: min(calc(6 * var(--u)), 9vw); color: #ff5b7f;
+    -webkit-text-stroke: calc(1.2 * var(--u)) var(--ink); paint-order: stroke fill;
+    text-shadow: calc(.6 * var(--u)) calc(.7 * var(--u)) 0 var(--ink);
     opacity: 0; translate: 0 2vh;
   }
-  .greeting small { display: block; font-size: .6em; color: #fff; -webkit-text-stroke-color: #c9883a; }
+  .greeting small { display: block; font-size: .6em; color: #ffd23a; }
   #room.on .greeting { opacity: 1; translate: 0 0; transition: opacity .8s ease 1.6s, translate .8s cubic-bezier(.3, 1.5, .5, 1) 1.6s; }
 
   .confetti { position: absolute; top: -4vh; width: 1.2vh; height: 1.8vh; opacity: .9; animation: fall linear infinite; pointer-events: none; }
@@ -198,6 +210,9 @@
         <div class="opening">
           <div class="light"></div>
           <div class="panel">
+            <i class="hl"></i><i class="hl b"></i>
+            <div class="win"></div>
+            <div class="plate"></div>
             <div class="knob"></div>
           </div>
         </div>
@@ -206,35 +221,7 @@
       <div class="sfx fx" id="sfx1" data-t="コン">コン</div>
       <div class="sfx fx" id="sfx2" data-t="コン">コン</div>
 
-      <div class="hand" id="hand" aria-hidden="true">
-        <svg viewBox="0 0 400 700">
-  <g transform="translate(150 190) rotate(-35)" stroke="#1a1a1a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
-    <!-- forearm -->
-    <path d="M-14 40 L64 40 L74 780 L-6 780Z" fill="#ffd9bf"/>
-    <path d="M44 40 L64 40 L74 780 L54 780Z" fill="#f2b898" stroke="none"/>
-    <path d="M-14 40 L-6 780 M64 40 L74 780" fill="none"/>
-    <!-- sleeve -->
-    <path d="M-26 160 Q26 150 80 160 L92 780 L-20 780Z" fill="#ff8a65"/>
-    <path d="M56 166 Q70 162 80 160 L92 780 L68 780Z" fill="#e8694a" stroke="none"/>
-    <path d="M-26 160 Q26 150 80 160 L92 780 M-20 780 L-26 160" fill="none"/>
-    <path d="M-24 196 Q28 186 82 196" fill="none"/>
-    <!-- fist body -->
-    <path d="M-40 -62 Q-6 -80 30 -68 Q66 -58 74 -18 Q80 30 52 64 L-12 72 Q-60 66 -72 20 Q-80 -30 -40 -62Z" fill="#ffd9bf"/>
-    <path d="M40 -64 Q70 -50 74 -18 Q80 30 52 64 L30 66 Q58 20 52 -24 Q48 -50 40 -64Z" fill="#f2b898" stroke="none"/>
-    <path d="M-40 -62 Q-6 -80 30 -68 Q66 -58 74 -18 Q80 30 52 64 L-12 72 Q-60 66 -72 20 Q-80 -30 -40 -62Z" fill="none"/>
-    <!-- knuckle ridge (index + middle most prominent) -->
-    <path d="M-34 -58 Q-18 -72 -2 -64" fill="none" stroke-width="5"/>
-    <path d="M4 -66 Q20 -76 36 -64" fill="none" stroke-width="5"/>
-    <!-- curled fingers on the front -->
-    <path d="M-62 -52 Q-84 -46 -84 -30 Q-84 -16 -66 -14 L-34 -16 Q-30 -36 -40 -52Z" fill="#ffd9bf"/>
-    <path d="M-70 -14 Q-90 -6 -88 10 Q-86 24 -68 24 L-36 22 Q-30 2 -36 -14Z" fill="#ffd9bf"/>
-    <path d="M-70 24 Q-86 32 -82 46 Q-78 58 -60 56 L-30 52 Q-26 36 -34 22Z" fill="#ffd9bf"/>
-    <!-- thumb folded across -->
-    <path d="M48 46 Q18 22 -26 8 Q-52 2 -54 20 Q-54 36 -30 40 Q6 46 28 66Z" fill="#ffd9bf"/>
-    <path d="M-40 14 Q-50 20 -46 30 Q-40 36 -32 30" fill="#fff" stroke-width="4"/>
-  </g>
-</svg>
-      </div>
+      <div class="hand" id="hand" aria-hidden="true"><img src="knock_hand_gpt.png" alt=""></div>
 
       <div class="bubble-anchor">
         <div class="bubble fx" id="ask" role="status">どちらさまですか？<br>Mayuちゃん？</div>
@@ -283,256 +270,144 @@
   }
 
   function drawBeach() {
-    let s = `<defs>
-      <linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fd2"/><stop offset=".45" stop-color="#7ab9e6"/><stop offset=".9" stop-color="#cfe7f5"/><stop offset="1" stop-color="#f3eee0"/></linearGradient>
-      <linearGradient id="bsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6fa3"/><stop offset=".35" stop-color="#2f8cbf"/><stop offset=".8" stop-color="#46b3c9"/><stop offset="1" stop-color="#8fd6cf"/></linearGradient>
-      <linearGradient id="bsand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c39a"/><stop offset=".25" stop-color="#e8d5ad"/><stop offset="1" stop-color="#d8bd8c"/></linearGradient>
-      <linearGradient id="bwet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b39c74" stop-opacity=".7"/><stop offset="1" stop-color="#b39c74" stop-opacity="0"/></linearGradient>
-      <radialGradient id="bsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffef5"/><stop offset=".18" stop-color="#fff8d8"/><stop offset=".45" stop-color="#ffefb0" stop-opacity=".45"/><stop offset="1" stop-color="#ffefb0" stop-opacity="0"/></radialGradient>
-      <radialGradient id="cl" cx=".45" cy=".35" r=".65"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f7fb"/><stop offset="1" stop-color="#c9d6e4"/></radialGradient>
-      <filter id="cblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
-      <filter id="b3"><feGaussianBlur stdDeviation="3"/></filter>
-      <filter id="b14" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
-      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .22  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-      <linearGradient id="umb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f05a5a"/><stop offset="1" stop-color="#b83232"/></linearGradient>
-    </defs>
-    <rect width="1600" height="1000" fill="url(#bsky)"/>
-    <circle cx="1250" cy="170" r="260" fill="url(#bsun)"/>`;
-    // soft volumetric clouds
-    const soft = (pts, op = 1) => `<g filter="url(#cblur)" opacity="${op}">${pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y + r * .25}" r="${r}" fill="#a9bdd2" opacity=".55"/>`).join('')}${pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#cl)"/>`).join('')}</g>`;
-    s += soft([[220, 500, 80], [320, 470, 100], [440, 500, 85], [540, 520, 60], [330, 400, 70]], .95);
-    s += soft([[960, 480, 110], [1080, 420, 140], [1210, 470, 120], [1330, 510, 80], [1080, 300, 100], [1160, 240, 80], [1020, 360, 90], [880, 520, 70]], .95);
-    s += `<g class="drift">${soft([[300, 150, 36], [350, 135, 48], [410, 150, 36]], .85)}</g>`;
-    s += `<g class="drift slow">${soft([[700, 100, 26], [740, 90, 34], [785, 102, 26]], .7)}</g>`;
-    // haze at horizon
-    s += `<rect x="0" y="520" width="1600" height="50" fill="#eef4f6" opacity=".6" filter="url(#b14)"/>`;
-    // distant island
-    s += `<path d="M40 562 Q120 515 210 512 Q280 518 330 562Z" fill="#6f8f8a" opacity=".75"/>`;
-    // sea
-    s += `<rect x="0" y="560" width="1600" height="200" fill="url(#bsea)"/>`;
-    for (let i = 0; i < 55; i++) {
-      const y = 568 + (i * 37 % 180), x = (i * 293) % 1600, w = 20 + (y - 560) * .5;
-      s += `<path class="shine" style="animation-delay:${-(i % 9) * .3}s" d="M${x} ${y}h${w}" stroke="#ffffff" stroke-width="${1 + (y - 560) / 60}" stroke-linecap="round" opacity=".7"/>`;
-    }
-    // sun glitter path
-    s += `<path d="M1180 562 L1320 562 L1420 760 L1080 760Z" fill="#fff6d0" opacity=".25" filter="url(#b14)"/>`;
-    // sand
-    s += `<path d="M0 742 Q200 730 400 744 T800 740 T1200 746 T1600 738 V1000 H0Z" fill="url(#bsand)"/>
-      <path d="M0 742 Q200 730 400 744 T800 740 T1200 746 T1600 738 V1000 H0Z" filter="url(#grain)" opacity=".35"/>
-      <path d="M0 742 Q200 730 400 744 T800 740 T1200 746 T1600 738 V800 H0Z" fill="url(#bwet)"/>`;
-    // soft foam
-    s += `<g class="wave"><path d="M-60 742 Q40 722 140 738 T340 736 T540 740 T740 734 T940 740 T1140 734 T1340 740 T1540 734 T1740 740 L1740 752 Q1640 760 1540 750 T1340 752 T1140 748 T940 754 T740 748 T540 754 T340 748 T140 754 T-60 750Z" fill="#ffffff" opacity=".9" filter="url(#b3)"/></g>
-      <g class="wave b"><path d="M-60 752 Q60 744 180 754 T420 752 T660 756 T900 750 T1140 756 T1380 750 T1620 756 L1620 762 Q1500 768 1380 760 T1140 764 T900 758 T660 764 T420 758 T180 764 T-60 760Z" fill="#ffffff" opacity=".55" filter="url(#b3)"/></g>`;
-    // pebbles/shells
-    [[160, 830], [320, 905], [520, 845], [1060, 835], [1260, 912], [1460, 826], [700, 948], [940, 962]].forEach(([x, y], i) => {
-      s += `<ellipse cx="${x + 2}" cy="${y + 3}" rx="${6 + i % 3}" ry="3" fill="#8a744f" opacity=".35"/><ellipse cx="${x}" cy="${y}" rx="${5 + i % 3}" ry="3.5" fill="${i % 2 ? '#f6efe2' : '#c9b18c'}"/>`;
+    const INK = '#222026';
+    let uid = 0;
+    const cloud = (circles, shade = '#cfe6f7') => {
+      const id = 'bc' + (uid++);
+      const c = (extra, dx = 0, dy = 0) => circles.map(([x, y, r]) => `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" ${extra}/>`).join('');
+      return `<clipPath id="${id}">${c('')}</clipPath>
+        <g>${c(`fill="${INK}" stroke="${INK}" stroke-width="14"`)}${c(`fill="${shade}"`)}
+        <g clip-path="url(#${id})">${c('fill="#fff"', -14, -18)}</g></g>`;
+    };
+    let s = `<defs><linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2f9fe6"/><stop offset=".55" stop-color="#5cc3f3"/><stop offset="1" stop-color="#bfe9fb"/></linearGradient></defs>
+      <rect width="1600" height="1000" fill="url(#fsky)"/>`;
+    s += cloud([[1180, 470, 120], [1290, 420, 140], [1400, 470, 110], [1250, 300, 110], [1340, 250, 95], [1290, 170, 80], [1080, 520, 70], [1500, 520, 80], [1210, 380, 90], [1380, 350, 100]]);
+    s += cloud([[230, 520, 70], [320, 480, 90], [420, 520, 70], [300, 410, 60]]);
+    s += `<g class="drift">${cloud([[300, 160, 40], [350, 140, 52], [405, 160, 40]])}</g>`;
+    s += `<g class="drift slow">${cloud([[860, 110, 30], [900, 95, 40], [945, 112, 30]])}</g>`;
+    s += `<path d="M0 560H1600V760H0Z" fill="#1d8fd4"/>
+      <path d="M0 560H1600V600H0Z" fill="#1570b4"/>
+      <path d="M0 640H1600V760H0Z" fill="#2aa9e3"/>
+      <path d="M0 700H1600V760H0Z" fill="#62cde9"/>
+      <path d="M0 560H1600" stroke="${INK}" stroke-width="6"/>
+      <path d="M60 560q40-46 110-50q60 4 90 50z" fill="#4c9a62" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M110 532q30-16 60-14" stroke="#7fc58b" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+    [[200, 620, 90], [640, 600, 60], [980, 660, 120], [1350, 620, 80], [420, 690, 110], [1180, 715, 90], [80, 660, 50], [800, 730, 70]].forEach(([x, y, w], i) => {
+      s += `<path class="shine" style="animation-delay:${-i * .37}s" d="M${x} ${y}h${w}" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`;
     });
-    s += `<g transform="translate(260 862) rotate(-12)"><ellipse cx="2" cy="20" rx="26" ry="6" fill="#6b5634" opacity=".3" filter="url(#b3)"/>
-      <path d="M0 22 L-26 -6 Q0 -30 26 -6Z" fill="#f5c6b8"/><path d="M0 22 L-14 -12 M0 22 L0 -18 M0 22 L14 -12" stroke="#d99c8c" stroke-width="3" fill="none"/>
-      <path d="M-18 -8 Q0 -22 18 -8" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/></g>`;
-    s += `<g transform="translate(1330 884) rotate(18)"><ellipse cx="3" cy="10" rx="34" ry="10" fill="#6b5634" opacity=".3" filter="url(#b3)"/>
-      <path d="M0 -32 L9 -9 L33 -9 L14 6 L21 30 L0 16 L-21 30 L-14 6 L-33 -9 L-9 -9Z" fill="#e57d4e"/><path d="M0 -24 L5 -7 M-24 -6 L-6 -4" stroke="#ffb48a" stroke-width="4" stroke-linecap="round"/></g>`;
-    // umbrella with soft shading + shadow on sand
-    s += `<ellipse cx="1430" cy="905" rx="170" ry="26" fill="#6b5634" opacity=".3" filter="url(#b14)"/>
-      <path d="M1430 905 L1470 642" stroke="#e9e2d2" stroke-width="7" stroke-linecap="round"/>
-      <path d="M1290 690 Q1460 560 1640 640 Q1580 680 1530 668 Q1480 690 1430 664 Q1390 700 1350 680 Q1320 708 1290 690Z" fill="#f7f3ea"/>
-      <path d="M1290 690 Q1330 620 1400 600 L1430 664 Q1390 700 1350 680 Q1320 708 1290 690Z M1490 590 Q1570 600 1640 640 Q1580 680 1530 668Z" fill="url(#umb)"/>
-      <path d="M1300 682 Q1460 580 1630 640" stroke="#fff" stroke-width="5" fill="none" opacity=".35"/>
-      <path d="M1290 690 Q1460 720 1640 640" stroke="#000" stroke-width="0" fill="none"/>`;
-    // bucket
-    s += `<ellipse cx="200" cy="934" rx="56" ry="10" fill="#6b5634" opacity=".35" filter="url(#b3)"/>
-      <path d="M150 930 l14 -70 h70 l14 70z" fill="#4b9fe0"/><path d="M150 930 l14 -70 h20 l-10 70z" fill="#7cbcf0"/>
-      <ellipse cx="199" cy="860" rx="35" ry="7" fill="#2f78b8"/><path d="M164 860 q35 -40 70 0" stroke="#e9e2d2" stroke-width="4" fill="none"/>`;
-    // gulls
-    s += `<g fill="none" stroke="#3d4a5c" stroke-width="4" stroke-linecap="round" opacity=".75">
-      <path class="gull" d="M620 230 q20 -16 36 0 q16 -16 36 0"/>
-      <path class="gull b" d="M720 290 q14 -10 26 0 q12 -10 26 0"/></g>`;
+    s += `<path d="M0 742 Q100 726 200 744 T400 740 T600 746 T800 738 T1000 746 T1200 740 T1400 746 T1600 738 V1000 H0Z" fill="#f6dc94" stroke="${INK}" stroke-width="6"/>
+      <path d="M0 880 Q400 850 800 870 T1600 860 V1000 H0Z" fill="#edc778"/>`;
+    let wv = 'M-60 740';
+    for (let x = -60; x < 1640; x += 100) wv += ` Q${x + 50} 712 ${x + 100} 736`;
+    s += `<g class="wave"><path d="${wv} L1640 750 L-60 750Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+    [[160, 820], [320, 900], [520, 840], [1060, 830], [1260, 910], [1460, 820], [700, 940], [940, 960]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="5" fill="#d9a95c"/>`; });
+    s += `<g transform="translate(260 860) rotate(-12)" stroke="${INK}" stroke-width="5" stroke-linejoin="round"><path d="M0 22 L-26 -6 Q0 -30 26 -6Z" fill="#ffb3a7"/><path d="M0 22 L-10 -14 M0 22 L10 -14 M0 22 L0 -18" fill="none" stroke-width="3"/></g>`;
+    s += `<g transform="translate(1330 880) rotate(18)"><path d="M0 -32 L9 -9 L33 -9 L14 6 L21 30 L0 16 L-21 30 L-14 6 L-33 -9 L-9 -9Z" fill="#ff8b5a" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+    s += `<g stroke="${INK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M1420 905 L1420 600" fill="none"/>
+      <clipPath id="umbClip"><path d="M1260 690 Q1420 500 1580 690 Q1540 714 1500 690 Q1460 714 1420 690 Q1380 714 1340 690 Q1300 714 1260 690Z"/></clipPath>
+      <path d="M1260 690 Q1420 500 1580 690 Q1540 714 1500 690 Q1460 714 1420 690 Q1380 714 1340 690 Q1300 714 1260 690Z" fill="#fff"/>
+      <g clip-path="url(#umbClip)" stroke="none"><path d="M1420 560 L1240 720 L1340 720Z M1420 560 L1420 720 L1500 720Z" fill="#ff5b5b"/><path d="M1420 560 L1580 720 L1600 600Z" fill="#e8e2d6"/></g>
+      <path d="M1420 560 L1340 702 M1420 560 L1420 702 M1420 560 L1500 702" fill="none" stroke-width="3.5"/>
+      <path d="M1260 690 Q1420 500 1580 690 Q1540 714 1500 690 Q1460 714 1420 690 Q1380 714 1340 690 Q1300 714 1260 690Z" fill="none"/>
+      <circle cx="1420" cy="596" r="8" fill="#fff"/>
+      <path d="M150 930 l14 -70 h70 l14 70z" fill="#4fb3ff"/><path d="M164 860 q35 -40 70 0" fill="none"/>
+    </g>`;
+    s += `<g fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round">
+      <path class="gull" d="M620 230 q20 -18 36 0 q16 -18 36 0"/>
+      <path class="gull b" d="M720 290 q14 -12 26 0 q12 -12 26 0"/></g>`;
     $('#beach').innerHTML = s;
   }
 
   function drawRoom() {
-    // one-point perspective: vanishing point (800, 470); back wall at z=1
-    const VX = 800, VY = 470, FD = 230, CD = 320, HW = 470;
-    const fx = (X, z) => VX + X / z, fy = (z) => VY + FD / z, cy = (z) => VY - CD / z;
-    const wy = (Y, z) => VY + Y / z; // Y: +230 floor, -320 ceiling
-    const P = (pts) => 'M' + pts.map((p) => p.join(' ')).join('L') + 'Z';
-    const ZN = 0.42;
-    let s = `<defs>
-      <filter id="blur8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
-      <filter id="blur20" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="20"/></filter>
-      <filter id="blur40" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
-      <linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c7448"/><stop offset="1" stop-color="#c9a171"/></linearGradient>
-      <linearGradient id="backw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6dcc4"/><stop offset="1" stop-color="#f1e9d6"/></linearGradient>
-      <linearGradient id="leftw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc3a6"/><stop offset="1" stop-color="#e3d8bf"/></linearGradient>
-      <linearGradient id="rightw" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#d8ccb0"/><stop offset="1" stop-color="#ebe2cc"/></linearGradient>
-      <linearGradient id="tatami" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7b77c"/><stop offset="1" stop-color="#b3a467"/></linearGradient>
-      <linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5434"/><stop offset=".4" stop-color="#9a7049"/><stop offset="1" stop-color="#6e4b2d"/></linearGradient>
-      <linearGradient id="beamH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7049"/><stop offset="1" stop-color="#6e4b2d"/></linearGradient>
-      <linearGradient id="skyv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f0"/><stop offset=".7" stop-color="#cdeafb"/><stop offset=".72" stop-color="#3f9ad0"/><stop offset="1" stop-color="#6cc0e6"/></linearGradient>
-      <linearGradient id="shoji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf3"/><stop offset="1" stop-color="#f5eedb"/></linearGradient>
-      <linearGradient id="fusuma" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#efe6cf"/><stop offset="1" stop-color="#d9ceb2"/></linearGradient>
-      <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7b4f2a"/><stop offset=".35" stop-color="#a87444"/><stop offset=".6" stop-color="#b98654"/><stop offset="1" stop-color="#6d4424"/></linearGradient>
-      <linearGradient id="woodTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8945f"/><stop offset=".5" stop-color="#b37b47"/><stop offset="1" stop-color="#8d5a2f"/></linearGradient>
-      <linearGradient id="cream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e4da"/><stop offset=".3" stop-color="#fffdf8"/><stop offset=".7" stop-color="#f6f1e8"/><stop offset="1" stop-color="#d6cfc2"/></linearGradient>
-      <radialGradient id="berry" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ff7a86"/><stop offset=".6" stop-color="#e0263c"/><stop offset="1" stop-color="#9c1225"/></radialGradient>
-      <radialGradient id="cushion" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#5a6fa8"/><stop offset="1" stop-color="#2e3b66"/></radialGradient>
-      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
-      <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3e6c8"/></linearGradient>
-    </defs>`;
-
-    const B = { l: fx(-HW, 1), r: fx(HW, 1), t: cy(1), b: fy(1) }; // back wall 330..1270, 150..700
-    // ceiling, walls, floor
-    s += `<path d="${P([[-400, -400], [2000, -400], [B.r, B.t], [B.l, B.t]])}" fill="url(#ceil)"/>`;
-    for (let X = -HW; X <= HW; X += 52) s += `<path d="M${fx(X, 1)} ${B.t}L${fx(X, ZN * .6)} ${cy(ZN * .6)}" stroke="#7d5a37" stroke-width="2" opacity=".55"/>`;
-    [0.78, 0.55].forEach((z) => {
-      s += `<path d="${P([[fx(-HW, z), cy(z)], [fx(HW, z), cy(z)], [fx(HW, z), cy(z) + 26 / z], [fx(-HW, z), cy(z) + 26 / z]])}" fill="url(#beamH)"/>`;
-    });
-    s += `<path d="${P([[-400, -400], [B.l, B.t], [B.l, B.b], [-400, 1400]])}" fill="url(#leftw)"/>`;
-    s += `<path d="${P([[2000, -400], [B.r, B.t], [B.r, B.b], [2000, 1400]])}" fill="url(#rightw)"/>`;
-    s += `<rect x="${B.l}" y="${B.t}" width="${B.r - B.l}" height="${B.b - B.t}" fill="url(#backw)"/>`;
-    s += `<path d="${P([[B.l, B.b], [B.r, B.b], [2000, 1400], [-400, 1400]])}" fill="url(#tatami)"/>`;
-
-    // tatami grid
-    const zs = [1, 0.74, 0.585, 0.485, 0.415];
-    for (let i = 0; i < zs.length - 1; i++) {
-      for (let X = -HW; X < HW; X += 235) {
-        const z0 = zs[i], z1 = zs[i + 1];
-        s += `<path d="${P([[fx(X, z0), fy(z0)], [fx(X + 235, z0), fy(z0)], [fx(X + 235, z1), fy(z1)], [fx(X, z1), fy(z1)]])}" fill="${(i + X / 235) % 2 ? '#c2b276' : '#cbbc81'}"/>`;
-        for (let k = 1; k < 12; k++) { const xx = X + k * 235 / 12; s += `<path d="M${fx(xx, z0)} ${fy(z0)}L${fx(xx, z1)} ${fy(z1)}" stroke="#a8995c" stroke-width="1" opacity=".5"/>`; }
-      }
-      s += `<path d="M-400 ${fy(zs[i + 1])}H2000" stroke="#4f4a2a" stroke-width="${5 / zs[i + 1]}" opacity=".85"/>`;
+    const INK = '#222026';
+    const W = 'stroke="' + INK + '" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
+    let s = `
+      <defs><linearGradient id="sunf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff7c8" stop-opacity="0"/></linearGradient></defs>
+      <rect width="1600" height="1000" fill="#f2dfb3"/>
+      <rect width="1600" height="120" fill="#e7cd96"/>
+      <path d="M0 120H1600V150H0Z" fill="#9a6a3a" ${W}/>
+      <path d="M0 150H1600V160H0Z" fill="#7a4f28"/>`;
+    [[160, 40], [1400, 40]].forEach(([x, w]) => { s += `<rect x="${x}" y="150" width="${w}" height="500" fill="#a8743f" ${W}/><rect x="${x + 6}" y="156" width="8" height="488" fill="#c99560"/>`; });
+    // shoji window with a peek of sea and sky
+    s += `<g ${W}><rect x="300" y="220" width="420" height="330" fill="#8a5a2f"/><rect x="318" y="238" width="384" height="294" fill="#fffbe8"/></g>
+      <rect x="446" y="238" width="128" height="294" fill="#7cc9ef"/><rect x="446" y="420" width="128" height="112" fill="#2aa9e3"/>
+      <path d="M446 420H574" stroke="${INK}" stroke-width="4"/>
+      <path d="M466 300q20-16 44-6q16-12 36 2" fill="#fff" stroke="${INK}" stroke-width="4"/>`;
+    for (const x of [382, 446, 574, 638]) s += `<path d="M${x} 238V532" stroke="#8a5a2f" stroke-width="6"/>`;
+    for (let y = 238 + 73.5; y < 532; y += 73.5) { s += `<path d="M318 ${y}H446M574 ${y}H702" stroke="#8a5a2f" stroke-width="6"/>`; }
+    s += `<path d="M446 238V532M574 238V532" stroke="${INK}" stroke-width="6"/>`;
+    s += `<path d="M318 532 L702 532 L860 1000 L380 1000Z" fill="url(#sunf)" opacity=".7"/>`;
+    // hanging scroll on the left of the window
+    s += `<g ${W}><rect x="200" y="300" width="80" height="210" fill="#fbf6ea"/><rect x="192" y="292" width="96" height="12" rx="4" fill="#5a3b22"/><rect x="192" y="506" width="96" height="12" rx="4" fill="#5a3b22"/></g>
+      <text x="240" y="392" font-family="'Yu Mincho','Hiragino Mincho ProN',serif" font-size="52" fill="${INK}" text-anchor="middle">祝</text>
+      <circle cx="240" cy="452" r="11" fill="#e0453f" stroke="${INK}" stroke-width="4"/>`;
+    // fusuma with a wave print
+    s += `<g ${W}><rect x="860" y="160" width="520" height="490" fill="#8a5a2f"/>
+      <rect x="876" y="176" width="236" height="474" fill="#f7ecd2"/><rect x="1128" y="176" width="236" height="474" fill="#f7ecd2"/></g>`;
+    for (let r = 0; r < 4; r++) for (const [x0, x1] of [[876, 1112], [1128, 1364]]) {
+      let d = `M${x0} ${470 + r * 40}`;
+      for (let x = x0; x < x1; x += 40) d += ` q20 -26 40 0`;
+      s += `<path d="${d}" fill="none" stroke="#5f9fd0" stroke-width="5" opacity="${.45 + r * .15}"/>`;
     }
-    for (let X = -HW; X <= HW; X += 235) s += `<path d="M${fx(X, 1)} ${B.b}L${fx(X, 0.3)} ${fy(0.3)}" stroke="#4f4a2a" stroke-width="7" opacity=".85"/>`;
-    // baseboard on back wall
-    s += `<rect x="${B.l}" y="${B.b - 12}" width="${B.r - B.l}" height="12" fill="#6e4b2d"/>`;
-
-    // back wall: posts + nageshi
-    s += `<rect x="${B.l - 4}" y="${B.t}" width="22" height="${B.b - B.t}" fill="url(#post)"/><rect x="${B.r - 18}" y="${B.t}" width="22" height="${B.b - B.t}" fill="url(#post)"/>`;
-    s += `<rect x="${B.l}" y="232" width="${B.r - B.l}" height="18" fill="url(#beamH)"/>`;
-    s += `<rect x="548" y="250" width="18" height="${B.b - 250}" fill="url(#post)"/><rect x="1034" y="250" width="18" height="${B.b - 250}" fill="url(#post)"/>`;
-
-    // window: shoji with centre panels slid open to a summer sea view
-    s += `<rect x="566" y="270" width="468" height="330" fill="#6e4b2d"/>
-      <rect x="578" y="282" width="444" height="306" fill="url(#skyv)"/>
-      <g opacity=".95"><ellipse cx="700" cy="350" rx="60" ry="22" fill="#fff"/><ellipse cx="740" cy="338" rx="40" ry="22" fill="#fff"/><ellipse cx="920" cy="390" rx="50" ry="16" fill="#fff"/></g>
-      <path d="M578 500 L1022 500" stroke="#fff" stroke-width="2" opacity=".6"/>`;
-    const shojiPanel = (x, w) => {
-      let g = `<rect x="${x}" y="282" width="${w}" height="306" fill="url(#shoji)"/><rect x="${x}" y="282" width="${w}" height="306" fill="none" stroke="#7b5636" stroke-width="7"/>`;
-      for (let i = 1; i < 3; i++) g += `<path d="M${x + i * w / 3} 282V588" stroke="#8a6440" stroke-width="3"/>`;
-      for (let i = 1; i < 6; i++) g += `<path d="M${x} ${282 + i * 51}H${x + w}" stroke="#8a6440" stroke-width="3"/>`;
-      return g;
-    };
-    s += shojiPanel(578, 112) + shojiPanel(910, 112);
-    s += `<rect x="560" y="600" width="480" height="12" fill="#8a6440"/>`;
-    // left alcove: hanging scroll
-    s += `<rect x="404" y="300" width="88" height="230" fill="#eee3c6"/><rect x="412" y="312" width="72" height="200" fill="#fbf6ea"/>
-      <rect x="398" y="294" width="100" height="10" rx="4" fill="#5a3b22"/><rect x="398" y="526" width="100" height="10" rx="4" fill="#5a3b22"/>
-      <text x="448" y="400" font-family="'Yu Mincho','Hiragino Mincho ProN',serif" font-size="58" fill="#2b2b2b" text-anchor="middle">祝</text>
-      <circle cx="448" cy="470" r="11" fill="#c8312f" opacity=".85"/>
-      <path d="M448 294V270" stroke="#5a3b22" stroke-width="2"/>`;
-    // right: wooden chest with plant
-    s += `<rect x="1080" y="520" width="170" height="168" fill="url(#wood)"/>
-      ${[0, 1, 2].map((i) => `<rect x="1088" y="${530 + i * 52}" width="154" height="44" fill="none" stroke="#5a3b22" stroke-width="3"/><rect x="1152" y="${549 + i * 52}" width="26" height="6" rx="3" fill="#d9b26a"/>`).join('')}
-      <path d="M1140 520 L1150 470 H1190 L1200 520Z" fill="#c8c1b2"/>
-      <g fill="#4f8a4a"><ellipse cx="1150" cy="440" rx="16" ry="38" transform="rotate(-25 1150 440)"/><ellipse cx="1172" cy="425" rx="15" ry="46"/><ellipse cx="1195" cy="442" rx="15" ry="36" transform="rotate(28 1195 442)"/></g>
-      <g fill="#6aa862" opacity=".7"><ellipse cx="1168" cy="420" rx="6" ry="34"/></g>`;
-
-    // left wall: fusuma with a wave print (z from .95 to .5)
-    const LW = (z, Y) => [fx(-HW, z), wy(Y, z)];
-    const fz = [0.96, 0.72, 0.52];
-    for (let i = 0; i < 2; i++) {
-      const a = fz[i], b2 = fz[i + 1];
-      s += `<path d="${P([LW(a, -200), LW(b2, -200), LW(b2, 230), LW(a, 230)])}" fill="url(#fusuma)"/>`;
-      for (let w = 0; w < 4; w++) {
-        const Y = 70 + w * 32;
-        let d = `M${LW(a, Y).join(' ')}`;
-        for (let t = 1; t <= 8; t++) { const z = a + (b2 - a) * t / 8, zm = a + (b2 - a) * (t - .5) / 8; d += ` Q${LW(zm, Y - 22).join(' ')} ${LW(z, Y).join(' ')}`; }
-        s += `<path d="${d}" fill="none" stroke="#5f8fb4" stroke-width="${3.5 / a}" opacity="${.35 + w * .12}"/>`;
-      }
-      s += `<path d="${P([LW(a, -200), LW(b2, -200), LW(b2, 230), LW(a, 230)])}" fill="none" stroke="#5a3b22" stroke-width="${7 / a}"/>`;
-      const hz = b2 + (a - b2) * .12;
-      s += `<ellipse cx="${LW(hz, 20)[0]}" cy="${LW(hz, 20)[1]}" rx="${5 / hz}" ry="${13 / hz}" fill="#3b2a1a"/>`;
-    }
-    s += `<path d="${P([LW(1, -215), LW(0.5, -215), LW(0.5, -200), LW(1, -200)])}" fill="#6e4b2d"/>`;
-    // right wall: post + soft shadow
-    const RW = (z, Y) => [fx(HW, z), wy(Y, z)];
-    s += `<path d="${P([RW(0.6, -320), RW(0.575, -320), RW(0.575, 230), RW(0.6, 230)])}" fill="url(#post)"/>`;
-    s += `<path d="${P([RW(1, -215), RW(0.45, -215), RW(0.45, -200), RW(1, -200)])}" fill="#6e4b2d"/>`;
-
-    // paper chain along the back wall
-    const cols = ['#ef6f86', '#f3c94f', '#6cb6e8', '#79c587', '#b393dc', '#f2965f'];
-    let ch = '';
-    for (let i = 0; i <= 40; i++) {
-      const t = i / 40, x = 350 + t * 900, y = 262 + Math.sin(t * Math.PI * 2) ** 2 * 46;
-      const c = cols[i % 6];
-      ch += i % 2
-        ? `<ellipse cx="${x}" cy="${y}" rx="6" ry="16" fill="none" stroke="${c}" stroke-width="6"/><ellipse cx="${x - 1}" cy="${y - 2}" rx="5" ry="13" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5"/>`
-        : `<ellipse cx="${x}" cy="${y}" rx="15" ry="8" fill="none" stroke="${c}" stroke-width="6"/>`;
-    }
-    s += `<g class="chain" filter="drop-shadow(0 4px 3px rgba(60,40,20,.25))">${ch}</g>`;
-
-    // ceiling lamp
-    s += `<path d="M800 ${cy(0.78) + 26 / .78}V96" stroke="#3b2a1a" stroke-width="3"/>
-      <ellipse cx="800" cy="150" rx="220" ry="90" fill="url(#glow)"/>
-      <rect x="730" y="96" width="140" height="44" fill="url(#lamp)" stroke="#8a6440" stroke-width="6"/>
-      <path d="M730 118H870" stroke="#8a6440" stroke-width="3"/>`;
-
-    // sunlight on the floor + window glow
-    s += `<path d="M590 ${B.b + 10} L1010 ${B.b + 10} L1180 930 L520 930Z" fill="#fff3cc" opacity=".38" filter="url(#blur20)"/>`;
-    s += `<rect x="560" y="260" width="480" height="350" fill="#fff6d6" opacity=".35" filter="url(#blur40)"/>`;
-
+    s += `<g ${W}><ellipse cx="1090" cy="420" rx="12" ry="22" fill="#d9c49a"/><ellipse cx="1150" cy="420" rx="12" ry="22" fill="#d9c49a"/></g>`;
+    // tatami
+    s += `<path d="M0 640H1600V660H0Z" fill="#7a4f28" ${W}/>
+      <path d="M0 660H1600V1000H0Z" fill="#cfd38a"/>
+      <path d="M0 800H1600V1000H0Z" fill="#c4c97c"/>`;
+    [-900, -300, 300, 900, 1500].forEach((x) => { s += `<path d="M${800 + (x - 800) * 0.42} 660 L${x} 1000" stroke="#4f6a35" stroke-width="14"/>`; });
+    s += `<path d="M0 760H1600" stroke="#4f6a35" stroke-width="12"/><path d="M0 905H1600" stroke="#4f6a35" stroke-width="16"/>`;
+    for (let y = 672; y < 1000; y += 18) s += `<path d="M0 ${y}H1600" stroke="#b5bb6c" stroke-width="2"/>`;
+    // chest of drawers with a plant
+    s += `<g ${W}><rect x="1180" y="500" width="170" height="150" fill="#b8824a"/>
+      ${[0, 1, 2].map((i) => `<rect x="1192" y="${512 + i * 44}" width="146" height="36" fill="#c99560"/>`).join('')}
+      <path d="M1240 500 L1250 452 H1290 L1300 500Z" fill="#e8e1d2"/>
+      <ellipse cx="1252" cy="420" rx="14" ry="36" fill="#5fa65a" transform="rotate(-25 1252 420)"/><ellipse cx="1272" cy="404" rx="14" ry="44" fill="#6fb86a"/><ellipse cx="1294" cy="422" rx="14" ry="34" fill="#5fa65a" transform="rotate(28 1294 422)"/></g>
+      ${[0, 1, 2].map((i) => `<rect x="1254" y="${527 + i * 44}" width="22" height="6" rx="3" fill="${INK}"/>`).join('')}`;
     // cushions
-    const cushion = (cx, cyy, w, h, rot) => `<g transform="rotate(${rot} ${cx} ${cyy})">
-        <ellipse cx="${cx}" cy="${cyy + h * .35}" rx="${w * .58}" ry="${h * .45}" fill="#3a2d17" opacity=".35" filter="url(#blur8)"/>
-        <rect x="${cx - w / 2}" y="${cyy - h / 2}" width="${w}" height="${h}" rx="${h * .3}" fill="url(#cushion)"/>
-        <rect x="${cx - w / 2 + 8}" y="${cyy - h / 2 + 6}" width="${w - 16}" height="${h * .35}" rx="${h * .2}" fill="#7d90c4" opacity=".35"/>
-        <circle cx="${cx}" cy="${cyy}" r="5" fill="#c9a24a"/></g>`;
-    s += cushion(470, 905, 230, 92, -8) + cushion(1150, 915, 230, 92, 9);
-
-    // chabudai (round low table)
-    s += `<ellipse cx="800" cy="905" rx="300" ry="50" fill="#3a2d17" opacity=".45" filter="url(#blur20)"/>`;
-    [[590, 860], [1010, 860], [710, 890], [890, 890]].forEach(([x, y]) => { s += `<rect x="${x - 13}" y="${y - 70}" width="26" height="${y - 790 + 70}" fill="url(#wood)"/>`; });
-    s += `<path d="M500 790 V814 A300 64 0 0 0 1100 814 V790Z" fill="url(#wood)"/>
-      <ellipse cx="800" cy="790" rx="300" ry="64" fill="url(#woodTop)"/>
-      <path d="M560 770 Q640 740 760 734" stroke="#f0c48c" stroke-width="10" fill="none" stroke-linecap="round" opacity=".45" filter="url(#blur8)"/>
-      ${[0, 1, 2, 3].map((i) => `<ellipse cx="800" cy="790" rx="${70 + i * 55}" ry="${15 + i * 12}" fill="none" stroke="#8d5a2f" stroke-width="1.5" opacity=".25"/>`).join('')}`;
-
-    // cake: soft realistic shortcake
-    s += `<ellipse cx="800" cy="790" rx="165" ry="34" fill="#3a2d17" opacity=".35" filter="url(#blur8)"/>
-      <ellipse cx="800" cy="784" rx="150" ry="30" fill="#f4f1ea"/><ellipse cx="800" cy="780" rx="150" ry="28" fill="#fffdf8"/>
-      <path d="M680 660 V762 A120 26 0 0 0 920 762 V660Z" fill="url(#cream)"/>
-      <path d="M682 706 A120 10 0 0 0 918 706 V718 A120 12 0 0 1 682 718Z" fill="#f7b9c4" opacity=".9"/>
-      ${[700, 730, 765, 800, 835, 870, 900].map((x) => `<ellipse cx="${x}" cy="712" rx="9" ry="5" fill="#e23a50" opacity=".8"/>`).join('')}
-      <ellipse cx="800" cy="660" rx="120" ry="26" fill="#fffefa"/>
-      <ellipse cx="800" cy="664" rx="112" ry="20" fill="#f1ece2" opacity=".6"/>`;
-    // piped cream border
-    for (let i = 0; i < 18; i++) {
-      const a = (i / 18) * Math.PI * 2, x = 800 + Math.cos(a) * 112, y = 662 + Math.sin(a) * 23;
-      s += `<ellipse cx="${x}" cy="${y}" rx="11" ry="9" fill="#fffdf8"/><ellipse cx="${x - 3}" cy="${y - 3}" rx="4" ry="3" fill="#fff"/><ellipse cx="${x + 3}" cy="${y + 4}" rx="7" ry="3" fill="#ddd6c8" opacity=".6"/>`;
+    s += `<g ${W}><rect x="330" y="880" width="240" height="90" rx="26" fill="#4a5f9e" transform="rotate(-8 450 925)"/>
+      <rect x="1030" y="890" width="240" height="90" rx="26" fill="#4a5f9e" transform="rotate(9 1150 935)"/></g>
+      <path d="M350 900 Q450 880 550 884" stroke="#7d90c4" stroke-width="10" fill="none" stroke-linecap="round" transform="rotate(-8 450 925)"/>
+      <path d="M1050 910 Q1150 892 1250 898" stroke="#7d90c4" stroke-width="10" fill="none" stroke-linecap="round" transform="rotate(9 1150 935)"/>`;
+    // chabudai
+    s += `<path d="M560 830 V900 M1040 830 V900 M720 850 V930 M880 850 V930" fill="none" stroke-width="22" stroke="${INK}" stroke-linecap="round"/>
+      <path d="M560 830 V900 M1040 830 V900 M720 850 V930 M880 850 V930" stroke="#8a5a2f" stroke-width="12"/>
+      <path d="M500 780 V808 A300 64 0 0 0 1100 808 V780Z" fill="#8a5a2f" ${W}/>
+      <ellipse cx="800" cy="780" rx="300" ry="64" fill="#c07d3e" ${W}/>
+      <path d="M560 770 Q620 736 720 728" stroke="#e1a669" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+    // strawberry shortcake
+    s += `<g ${W}>
+      <ellipse cx="800" cy="780" rx="150" ry="30" fill="#fff"/>
+      <path d="M680 660 V760 A120 26 0 0 0 920 760 V660Z" fill="#fffdf6"/>
+      <path d="M860 664 V770 Q900 762 920 752 V660Z" fill="#e7e1d2" stroke="none"/>
+      <path d="M680 700 A120 26 0 0 0 920 700 V720 A120 26 0 0 1 680 720Z" fill="#ffcfdb" stroke="none"/>
+      <path d="M680 700 A120 26 0 0 0 920 700 M680 720 A120 26 0 0 0 920 720" fill="none" stroke="#f3a9bd" stroke-width="2"/>
+      <path d="M680 660 V760 A120 26 0 0 0 920 760 V660" fill="none"/>
+      <ellipse cx="800" cy="660" rx="120" ry="26" fill="#fff"/></g>`;
+    [[705, 656], [745, 642], [800, 638], [855, 642], [895, 656], [850, 674], [750, 674], [800, 680]].forEach(([x, y]) => {
+      s += `<path d="M${x - 14} ${y + 6} Q${x - 14} ${y - 12} ${x} ${y - 18} Q${x + 14} ${y - 12} ${x + 14} ${y + 6}Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+      s += `<path d="M${x - 11} ${y - 10} Q${x} ${y - 36} ${x + 11} ${y - 10} Q${x} ${y - 2} ${x - 11} ${y - 10}Z" fill="#ff3f55" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+      s += `<path d="M${x - 7} ${y - 12} L${x} ${y - 6} L${x + 7} ${y - 12}" fill="#4caf50" stroke="${INK}" stroke-width="3"/><circle cx="${x - 3}" cy="${y - 22}" r="2.6" fill="#fff"/>`;
+    });
+    [[740, 'b', '#4fb3ff'], [800, '', '#ffd23a'], [860, 'c', '#ff8fa8']].forEach(([x, k, c]) => {
+      s += `<rect x="${x - 6}" y="560" width="12" height="70" rx="3" fill="${c}" stroke="${INK}" stroke-width="4"/>
+        <path d="M${x - 6} 575 l12 -8 M${x - 6} 595 l12 -8 M${x - 6} 615 l12 -8" stroke="#fff" stroke-width="3"/>
+        <g class="flame ${k}"><path d="M${x} 518 Q${x + 14} 540 ${x + 10} 550 Q${x} 562 ${x - 10} 550 Q${x - 14} 540 ${x} 518Z" fill="#ffa21c" stroke="${INK}" stroke-width="4"/><ellipse cx="${x}" cy="548" rx="4" ry="7" fill="#fff6a8"/></g>`;
+    });
+    s += `<g transform="rotate(-6 800 650)"><rect x="756" y="618" width="88" height="34" rx="6" fill="#6b3b22" stroke="${INK}" stroke-width="4"/>
+      <text x="800" y="642" font-family="Mochiy Pop One, sans-serif" font-size="20" fill="#fff" text-anchor="middle">Mayu</text></g>`;
+    s += `<circle cx="800" cy="540" r="140" fill="#fff3b0" opacity=".25"/>`;
+    // paper chain
+    const cols = ['#ff5b7f', '#ffd23a', '#4fb3ff', '#6ccf7a', '#b48cea', '#ff9b5b'];
+    let ch = '';
+    for (let i = 0; i <= 44; i++) {
+      const t = i / 44, x = 60 + t * 1480, y = 180 + Math.sin(t * Math.PI * 3) ** 2 * 70;
+      ch += i % 2
+        ? `<ellipse cx="${x}" cy="${y}" rx="8" ry="22" fill="none" stroke="${INK}" stroke-width="15"/><ellipse cx="${x}" cy="${y}" rx="8" ry="22" fill="none" stroke="${cols[i % 6]}" stroke-width="8"/>`
+        : `<ellipse cx="${x}" cy="${y}" rx="22" ry="11" fill="none" stroke="${INK}" stroke-width="15"/><ellipse cx="${x}" cy="${y}" rx="22" ry="11" fill="none" stroke="${cols[i % 6]}" stroke-width="8"/>`;
     }
-    // strawberries
-    [[712, 652], [752, 640], [800, 636], [848, 640], [888, 652], [842, 676], [758, 676], [800, 682]].forEach(([x, y]) => {
-      s += `<path d="M${x - 12} ${y - 6} Q${x} ${y - 38} ${x + 12} ${y - 6} Q${x} ${y + 4} ${x - 12} ${y - 6}Z" fill="url(#berry)"/>
-        <path d="M${x - 9} ${y - 7} L${x - 2} ${y - 3} L${x} ${y - 9} L${x + 3} ${y - 3} L${x + 9} ${y - 7} L${x + 4} ${y} L${x - 4} ${y}Z" fill="#4d8a3c"/>
-        <ellipse cx="${x - 4}" cy="${y - 20}" rx="2.5" ry="5" fill="#fff" opacity=".7"/>`;
-      [[-5, -14], [4, -18], [-2, -26], [6, -10]].forEach(([dx, dy]) => { s += `<circle cx="${x + dx}" cy="${y + dy}" r="1.1" fill="#ffe08a"/>`; });
-    });
-    // chocolate plate
-    s += `<g transform="rotate(-5 800 652)"><rect x="754" y="636" width="92" height="34" rx="5" fill="#5a2f1b"/><rect x="754" y="636" width="92" height="8" rx="4" fill="#7a4428"/>
-      <text x="800" y="661" font-family="'Mochiy Pop One', sans-serif" font-size="19" fill="#fff6e6" text-anchor="middle">Mayu</text></g>`;
-    // candles
-    s += `<circle cx="800" cy="540" r="160" fill="url(#glow)" opacity=".7"/>`;
-    [[740, 'b', '#7fbfe8'], [800, '', '#f3cf5a'], [860, 'c', '#f39bb1']].forEach(([x, k, c]) => {
-      s += `<rect x="${x - 6}" y="560" width="12" height="74" rx="3" fill="${c}"/><rect x="${x - 6}" y="560" width="4" height="74" fill="#fff" opacity=".35"/>
-        <path d="M${x - 6} 578 l12 -7 M${x - 6} 598 l12 -7 M${x - 6} 618 l12 -7" stroke="#fff" stroke-width="3" opacity=".7"/>
-        <path d="M${x} 560 v-8" stroke="#3b2a1a" stroke-width="2"/>
-        <g class="flame ${k}"><ellipse cx="${x}" cy="536" rx="16" ry="22" fill="#ffcf6a" opacity=".45" filter="url(#blur8)"/>
-          <path d="M${x} 516 Q${x + 11} 536 ${x + 8} 546 Q${x} 556 ${x - 8} 546 Q${x - 11} 536 ${x} 516Z" fill="#ffad2e"/>
-          <ellipse cx="${x}" cy="544" rx="4" ry="8" fill="#fff8cf"/></g>`;
-    });
-
-    // vignette
-    s += `<rect width="1600" height="1000" fill="none" stroke="#2a1d10" stroke-width="260" opacity=".18" filter="url(#blur40)"/>`;
+    s += `<g class="chain">${ch}</g>`;
     $('#roomSvg').innerHTML = s;
   }
 
@@ -551,7 +426,7 @@
   // portrait phones: show the whole table instead of cropping to the cake
   function fitRoom() {
     const svg = $('#roomSvg'), portrait = innerWidth / innerHeight < 0.9;
-    svg.setAttribute('viewBox', portrait ? '400 60 800 940' : '0 0 1600 1000');
+    svg.setAttribute('viewBox', portrait ? '430 110 740 890' : '0 0 1600 1000');
     svg.setAttribute('preserveAspectRatio', portrait ? 'xMidYMax meet' : 'xMidYMax slice');
   }
   fitRoom(); addEventListener('resize', fitRoom);
@@ -611,13 +486,13 @@
     busy = false;
   }
 
-  const shoutSvg = '<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 2 L58 12 L72 4 L74 16 L92 12 L86 24 L99 30 L86 36 L94 48 L74 44 L70 57 L58 48 L50 59 L42 48 L28 57 L26 44 L6 48 L14 36 L1 30 L14 24 L8 12 L26 16 L28 4 L42 12Z" fill="#fff" stroke="#222026" stroke-width="1.6" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/></svg>';
+  const shoutSvg = '<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 1 L57 10 L68 3 L72 11 L84 6 L84 15 L97 14 L91 22 L100 30 L91 38 L97 46 L84 45 L84 54 L72 49 L68 57 L57 50 L50 59 L43 50 L32 57 L28 49 L16 54 L16 45 L3 46 L9 38 L0 30 L9 22 L3 14 L16 15 L16 6 L28 11 L32 3 L43 10Z" fill="#fff" stroke="#222026" stroke-width="1.6" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/></svg>';
 
   async function answer(isMayu) {
     if (busy) return; busy = true;
     hide(choices); hide(ask);
     await sleep(300);
-    if (isMayu) { reply.className = 'bubble fx shout'; reply.innerHTML = shoutSvg + 'あっ！ちょっと待って！'; }
+    if (isMayu) { reply.className = 'bubble fx shout'; reply.innerHTML = shoutSvg + 'あっ！<br>ちょっと待って！'; }
     else { reply.className = 'bubble fx'; reply.textContent = 'えーっと…誰もいませんよ〜'; }
     void reply.offsetWidth; show(reply);
     await sleep(1000);
