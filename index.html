@@ -182,6 +182,14 @@
 
   #again { position: absolute; right: 2vh; bottom: 2vh; font-size: max(13px, calc(1.9 * var(--u))); padding: .5em 1em; background: #fff; border: 2px solid var(--ink); border-radius: 8px; opacity: 0; }
   #room.on #again { opacity: 1; transition: opacity .6s ease 3s; }
+
+/* 手機直立畫面：房間圖縮在下半部，上方留白，把祝福文字移到留白處 */
+@media (max-aspect-ratio: 9/10) {
+  .greeting {
+    top: 12vh;
+    font-size: 10vw;
+  }
+}
 </style>
 </head>
 <body>
